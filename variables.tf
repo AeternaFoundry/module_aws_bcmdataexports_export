@@ -21,6 +21,9 @@ Optional:
         - name (required)
         - refresh_cadence (optional, block):
             - frequency (required)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -49,6 +52,10 @@ EOT
         frequency = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
